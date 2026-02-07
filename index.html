@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type | Modules — Лучшие модули для Heroku</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- RemixIcon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --bg-card: #18181b;
+            --primary: #8b5cf6; /* Violet */
+            --secondary: #06b6d4; /* Cyan */
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Background Effects --- */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            filter: blur(150px);
+            border-radius: 50%;
+            opacity: 0.15;
+            z-index: -1;
+            animation: float 10s infinite ease-in-out;
+        }
+        .bg-glow-2 {
+            top: -200px;
+            left: -200px;
+        }
+        .bg-glow-3 {
+            bottom: -200px;
+            right: -200px;
+            background: var(--secondary);
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 50px); }
+        }
+
+        /* --- Container --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .cta-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            font-weight: 800;
+        }
+
+        .text-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* --- Reasons Grid --- */
+        .reasons-section {
+            padding: 60px 0 100px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .card:nth-child(even) .icon-box {
+            color: var(--secondary);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        footer a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Mobile Tweaks --- */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0 40px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Decoration -->
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="ri-terminal-box-fill"></i>
+                Type | Modules
+            </div>
+            <a href="https://t.me/TypeModules" target="_blank" class="cta-btn">
+                <span>Подписаться</span>
+                <i class="ri-telegram-fill"></i>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container">
+            <h1 class="fade-in-up">
+                Спасибо за <br>
+                <span class="text-gradient">Лучшие Модули</span>
+            </h1>
+            <p class="subtitle fade-in-up delay-1">
+                Посвящается каналу Type | Modules. Вы делаете использование Heroku ботов настоящим искусством.
+            </p>
+            <div class="fade-in-up delay-2">
+                <a href="#reasons" class="cta-btn" style="display: inline-flex; background: rgba(255,255,255,0.1); backdrop-filter: blur(5px);">
+                    Почему они лучшие? <i class="ri-arrow-down-line"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Reasons Grid -->
+        <section id="reasons" class="reasons-section container">
+            <div class="section-title">
+                <h2>10 Причин Успеха</h2>
+                <p style="color: var(--text-muted)">Почему комьюнити выбирает именно вас</p>
+            </div>
+
+            <div class="grid">
+                <!-- 1 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-rocket-2-fill"></i></div>
+                    <h3>Невероятная скорость</h3>
+                    <p>Оптимизированный код позволяет модулям работать молниеносно даже на бесплатных dyno-контейнерах Heroku.</p>
+                </article>
+
+                <!-- 2 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-code-s-slash-line"></i></div>
+                    <h3>Чистота кода</h3>
+                    <p>Структура модулей понятна даже новичкам. Идеальный пример того, как нужно писать на Python для Userbot'ов.</p>
+                </article>
+
+                <!-- 3 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-shield-check-fill"></i></div>
+                    <h3>Абсолютная безопасность</h3>
+                    <p>Никаких бэкдоров или вредоносных скриптов. Type | Modules — это гарант безопасности ваших данных.</p>
+                </article>
+
+                <!-- 4 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-magic-line"></i></div>
+                    <h3>Простота установки</h3>
+                    <p>Внедрение модулей происходит буквально в пару команд. "Plug and Play" в мире Telegram-ботов.</p>
+                </article>
+
+                <!-- 5 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-lightbulb-flash-fill"></i></div>
+                    <h3>Уникальные идеи</h3>
+                    <p>Вы не просто копируете, вы создаете тренды. Функционал, которого нет больше нигде.</p>
+                </article>
+
+                <!-- 6 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-bug-fill"></i></div>
+                    <h3>Минимум багов</h3>
+                    <p>Каждый релиз проходит тщательную проверку. Стабильность работы — ваше второе имя.</p>
+                </article>
+
+                <!-- 7 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-tools-fill"></i></div>
+                    <h3>Гибкая настройка</h3>
+                    <p>Пользователи могут адаптировать модули под свои нужды без глубоких знаний программирования.</p>
+                </article>
+
+                <!-- 8 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-customer-service-2-fill"></i></div>
+                    <h3>Поддержка комьюнити</h3>
+                    <p>Канал всегда на связи, а регулярные апдейты поддерживают актуальность функционала.</p>
+                </article>
+
+                <!-- 9 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-book-open-fill"></i></div>
+                    <h3>Понятная документация</h3>
+                    <p>Всегда ясно, что делает модуль и как им пользоваться. Никакой путаницы.</p>
+                </article>
+
+                <!-- 10 -->
+                <article class="card">
+                    <div class="icon-box"><i class="ri-heart-3-fill"></i></div>
+                    <h3>Сделано с душой</h3>
+                    <p>Чувствуется, что админы вкладывают душу в развитие проекта, а не просто гонятся за хайпом.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Type | Modules Fan Page. Created by Community.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">
+                <a href="https://t.me/TypeModules" target="_blank">Перейти в канал <i class="ri-external-link-line"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Apply to cards for initial state
+        document.querySelectorAll('.card').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`; // Staggered delay
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
